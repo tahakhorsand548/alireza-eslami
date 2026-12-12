@@ -1,0 +1,104 @@
+/* Lumina V4: bilingual UI and purpose-built mobile composition. */
+.language-switch{display:grid;place-items:center;min-width:42px;height:40px;padding:0 10px;border:1.5px solid var(--gold-edge);border-radius:13px;background:linear-gradient(145deg,#d5d7da13,var(--glass));color:var(--gold-strong);font:600 12px/1 Vazirmatn,Arial,sans-serif;box-shadow:inset 0 1px 0 #ffffff28;white-space:nowrap;transition:background .25s,border-color .25s}
+.language-switch:hover{background:#d5d7da28;border-color:var(--gold-strong)}
+:root[data-theme=light] .language-switch{background:linear-gradient(145deg,#fafbfc,#e4e8edb8);border-color:#7b889c91;color:#41464e}
+/* The DOM starts with the model; desktop maintains the existing two-column composition. */
+@media(min-width:601px){.build-grid>.build-rail{grid-column:1;grid-row:1}.build-grid>.build-visual{grid-column:2;grid-row:1}}
+/* LTR is a layout, not a translated RTL canvas. Keep the requested index on the physical right. */
+html[lang=en] body{font-family:Vazirmatn,Arial,sans-serif;letter-spacing:0}
+html[lang=en] .hero-shell,html[lang=en] .side-nav,html[lang=en] .stage-rail,html[lang=en] .folio{direction:ltr}
+html[lang=en] .hero-text,html[lang=en] .editorial-copy,html[lang=en] .discipline-text,html[lang=en] .build-rail,html[lang=en] .stage-rail button,html[lang=en] .stage-rail button>span:not(.stage-symbol),html[lang=en] .folio-select,html[lang=en] .service,html[lang=en] .brief-panel,html[lang=en] .contact-main{text-align:left}
+html[lang=en] .hero-text h1{font-size:clamp(27px,2.7vw,41px);letter-spacing:-.04em;gap:.22em}
+html[lang=en] .hero-job{line-height:1.45}html[lang=en] .hero-summary{line-height:1.55}
+html[lang=en] .hero-text::before{background:linear-gradient(90deg,var(--bg) 8%,color-mix(in srgb,var(--bg) 85%,transparent) 58%,transparent 100%)}
+html[lang=en] .hero-text{padding-right:0;padding-left:12px}
+html[lang=en] .hero-image{margin-inline:0 -36px}
+html[lang=en] .side-nav #chapter-menu a{text-align:left}
+html[lang=en] .stage-rail .rail-line{left:10px;right:auto}
+html[lang=en] .build-rail{padding-inline:17px!important}
+html[lang=en] .stage-heading h3{line-height:1.3}
+html[lang=en] .about-time b{font-size:clamp(17px,2vw,26px)}
+html[lang=en] .hero-text h1 .name-mask{padding-bottom:.17em}
+html[lang=en] .brief-panel textarea{text-align:left;direction:ltr}
+html[lang=en] .build-footer span:last-child{text-align:right}
+@media(min-width:601px){html[lang=en] .hero-text{margin-right:-12px}html[lang=en] .build-visual{margin-right:var(--index-inset)}html[lang=en] .editorial-copy,html[lang=en] .contact-main,html[lang=en] .service-list,html[lang=en] .about-heading{padding-right:0}html[lang=en] .work-intro,html[lang=en] .archive-heading,html[lang=en] .collab-intro{padding-right:var(--index-inset)}html[lang=en] .folio-leaf:first-child .folio-select,html[lang=en] .folio-leaf:first-child .folio-content,html[lang=en] .folio-leaf:first-child .folio-inquiry{padding-right:12px}html[lang=en] .folio-leaf:last-child .folio-select,html[lang=en] .folio-leaf:last-child .folio-content,html[lang=en] .folio-leaf:last-child .folio-inquiry{padding-right:calc(12px + var(--index-inset))}}
+/* Mobile: a fixed glass chapter strip below the masthead, no extra side gutter. */
+@media(max-width:600px){
+ :root{--head-h:111px;--index-inset:0px;--rail-space:0px}
+ html{scroll-padding-top:calc(var(--head-h) + 10px)}
+ .side-nav,.side-nav:not(.nav-open){top:64px!important;right:10px!important;left:10px!important;bottom:auto!important;transform:none;width:auto;max-width:none;padding:3px;border-radius:13px;z-index:55}
+ .side-nav #chapter-menu{display:grid!important;grid-template-columns:repeat(6,minmax(0,1fr));gap:2px;min-width:0!important;width:100%!important;padding:0}
+ .side-nav #chapter-menu a{min-width:0;min-height:36px;display:flex;justify-content:center;align-items:center;text-align:center;padding:3px 1px;font-size:clamp(10px,2.7vw,12px);white-space:nowrap;border-radius:9px;line-height:1.3;letter-spacing:0}
+ .side-nav #chapter-menu a small,.side-nav .nav-long{display:none!important}.side-nav .nav-short{display:block!important;max-width:100%}
+ html[lang=en] .side-nav #chapter-menu a{font-size:clamp(9px,2.55vw,11.5px);text-align:center}
+ .topbar .top-inner,.topbar.scrolled .top-inner{gap:4px;padding-inline:8px;grid-template-columns:minmax(0,1fr) auto}
+ .top-actions{gap:5px}.language-switch{min-width:34px;height:34px;padding:0 7px;border-radius:11px;font-size:11px}
+ .topbar .brand{min-width:0;gap:6px}.topbar .brand span{min-width:0;white-space:nowrap;font-size:11px}.topbar .brand small{font-size:7px;letter-spacing:.04em}
+ html[lang=en] .topbar .brand span{font-size:10px}html[lang=en] .topbar .brand small{font-size:6.5px}
+ /* The hero's text physically overlaps the lower fifth of the same portrait frame. */
+ .hero-stage{min-height:640px;height:100svh;padding:calc(var(--head-h) + 9px) 0 8px}
+ .hero-shell{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto 34px;max-height:none;align-items:end}
+ .hero-image{grid-column:1;grid-row:1;margin:0 3px 0!important;align-self:stretch;min-height:0}
+ .hero-text,html[lang=en] .hero-text{grid-column:1;grid-row:2;margin:calc(-1 * clamp(68px,10.5svh,106px)) 0 0;width:100%;max-width:100%;padding:14px 10px 10px;align-self:end;min-height:0}
+ .hero-text::before,html[lang=en] .hero-text::before{inset:-22px -4px -6px;border-radius:20px 20px 0 0;background:linear-gradient(180deg,transparent 0%,color-mix(in srgb,var(--bg) 66%,transparent) 15%,color-mix(in srgb,var(--bg) 94%,transparent) 42%,var(--bg) 68%,var(--bg) 100%);opacity:1}
+ .hero-text .hero-role{font-size:11px;margin-bottom:5px}.hero-text h1,html[lang=en] .hero-text h1{font-size:clamp(24px,6.6vw,35px);line-height:1.35;white-space:nowrap;flex-wrap:nowrap;gap:.2em}
+ .hero-text .hero-job{font-size:clamp(12px,3.55vw,15px);line-height:1.55;margin-top:5px}.hero-summary{font-size:11px;line-height:1.65;margin-top:5px}
+ .hero-text .hero-actions{margin-top:12px;gap:8px;flex-wrap:nowrap}.hero-text .hero-actions a{min-height:40px;padding:7px 10px;font-size:10px}
+ html[lang=en] .hero-text .hero-job{font-size:13px}html[lang=en] .hero-text .hero-summary{font-size:10.5px}
+ .hero-bottom{grid-row:3;min-height:34px}.hero-construction{opacity:.64}
+ /* Remove obsolete right-side safe-area padding from content. */
+ .editorial-copy,.about-heading,.work-intro,.archive-heading,.collab-intro,.service-list,.brief-panel,.contact-main,.principle-strip{padding-right:0}
+ .brief-panel{padding:18px 15px}.folio-leaf .folio-select,.folio-leaf .folio-content,.folio-leaf .folio-inquiry{padding-right:16px}
+ .about-heading{grid-template-columns:1fr;grid-template-rows:auto auto auto;gap:5px;margin-bottom:22px;align-items:start}
+ .about-heading h2{grid-column:1;grid-row:1;white-space:nowrap;font-size:clamp(17px,5.25vw,25px);line-height:1.55;letter-spacing:-.03em}
+ .about-heading p{grid-column:1;grid-row:2;margin-top:0;font-size:12px}.about-time{grid-column:1;grid-row:3;justify-self:start;margin-top:2px;gap:6px}.about-time b{font-size:18px}
+ html[lang=en] .about-heading h2{font-size:clamp(17px,5.1vw,24px);letter-spacing:-.04em}
+ /* Three full-width cards: each has its own diagram and a generous text column. */
+ .principle-strip{grid-template-columns:minmax(0,1fr);gap:10px;margin-top:28px;padding:0;align-items:stretch}
+ .principle-strip>.discipline{grid-template-columns:76px minmax(0,1fr);grid-template-rows:auto;align-items:center;justify-items:stretch;gap:16px;min-height:104px;padding:13px!important;border-radius:19px!important;text-align:start}
+ .discipline .diagram-wrap{grid-column:1;grid-row:1;width:76px;max-width:none;align-self:center;border-radius:14px}
+ .principle-strip .discipline-text{grid-column:2;grid-row:1;text-align:start;justify-items:start;gap:5px;min-width:0;padding:0!important}
+ .discipline-text span{font-size:17px;line-height:1.45;font-weight:650;word-break:normal}
+ .discipline-text small{font-size:12.5px;line-height:1.7;text-align:start;color:var(--muted);word-break:normal;overflow-wrap:normal}
+ /* Stacked construction stage: the full-width interactive model sits above its controls. */
+ .build-sticky{height:100svh;min-height:640px;padding:calc(var(--head-h) + 7px) 0 10px}
+ .build-shell{max-height:none;height:100%;gap:7px;grid-template-rows:auto minmax(0,1fr) auto;align-content:stretch}
+ .build-header{align-items:center;gap:8px}.build-header h2{font-size:clamp(19px,5.25vw,25px);line-height:1.4;white-space:nowrap}.build-header .section-overline{font-size:10px;line-height:1.4}
+ html[lang=en] .build-header h2{font-size:clamp(17px,4.7vw,23px)}
+ .build-grid{display:grid;direction:inherit;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(160px,1fr) auto;gap:8px;min-height:0;align-items:stretch}
+ .build-grid>.build-visual{grid-column:1;grid-row:1;direction:inherit;min-height:160px;border-radius:19px;isolation:isolate}
+ .build-grid>.build-rail,html[lang=en] .build-grid>.build-rail{grid-column:1;grid-row:2;direction:inherit;display:grid;grid-template-columns:1fr;gap:4px;padding:9px 10px!important;border-radius:18px;min-width:0;justify-content:stretch;align-content:start}
+ .stage-copy{min-height:0;margin:0;padding:0 0 5px;border-bottom:1px solid var(--line)}
+ .stage-heading{min-height:29px;gap:8px}.stage-heading .stage-emblem{width:29px;height:29px;border-radius:9px}.stage-heading h3{font-size:15px;line-height:1.3}.stage-heading .stage-emblem svg{width:19px;height:19px}
+ .stage-copy p{font-size:11px;line-height:1.55;margin-top:4px;min-height:17px;display:block}
+ .stage-rail{direction:inherit;display:grid;grid-template-rows:repeat(5,30px);gap:2px;margin:0}
+ .stage-rail button{min-height:30px;height:30px;grid-template-columns:10px 23px minmax(0,1fr);gap:7px;padding:2px 6px;font-size:11px;border-radius:8px;text-align:start;justify-content:start}
+ .stage-rail button>span:not(.stage-symbol){text-align:start;font-size:11px;line-height:1.3}
+ .stage-rail button>i{width:6px;height:6px}.stage-symbol{width:23px;height:23px;border-radius:7px}.stage-symbol svg{width:15px;height:15px}
+ .rail-line{right:11px;top:15px;bottom:15px}html[lang=en] .stage-rail .rail-line{left:11px;right:auto}
+ .build-footer{display:flex;gap:5px;align-items:flex-start;font-size:9px;line-height:1.35}.build-footer span{flex:1}.build-footer span:last-child{text-align:end}
+ .build-visual .model-meta{top:8px;left:10px;font-size:8px}.build-visual .orbit-hint{top:8px;right:10px;font-size:8px}.build-visual .orbit-controls{left:50%;bottom:8px;transform:translateX(-50%)}
+ .build-visual .model-bottom{bottom:11px!important;left:9px!important;right:9px!important}.build-visual .model-progress{font-size:21px}
+ /* Contact is a centered, single-column card with a real full-width primary action. */
+ .contact-stage{grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto auto;gap:18px;padding:24px 18px 20px;border-radius:25px;min-height:0;text-align:center}
+ .contact-main,html[lang=en] .contact-main{grid-column:1;grid-row:1;text-align:center;padding:0;min-width:0}
+ .contact-main h2{font-size:clamp(21px,6vw,26px);line-height:1.55;margin:0 0 4px}.contact-main>p{font-size:13px;line-height:1.6}
+ .contact-main .phone{font-size:clamp(28px,8.5vw,36px);line-height:1.35;margin:14px auto 0;letter-spacing:-.035em;text-align:center}
+ .contact-tools{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:8px;margin:14px 0 0}
+ .contact-tools .text-action{font-size:11.5px;min-height:39px;padding:8px 11px;border:1px solid var(--glass-edge);border-radius:11px;background:var(--glass);white-space:nowrap}
+ .contact-tools svg{width:15px;height:15px}.contact-main #copy-status:empty{display:none}
+ .contact-links{grid-column:1;grid-row:2;min-width:0;min-height:0;display:grid;gap:9px;align-items:stretch;justify-items:stretch;position:relative;padding-top:15px;border-top:1px solid var(--line)}
+ .contact-links .contact-orb{position:relative;inset:auto;width:100%;height:48px;display:flex;justify-content:center;align-items:center;border-radius:14px;gap:10px;background:linear-gradient(135deg,#d5d7da2c,var(--glass));border:1.5px solid var(--gold-edge)}
+ .contact-links .contact-orb svg{width:19px;height:19px}.contact-links .contact-orb span{font-size:13px}.contact-links>a:not(.contact-orb){justify-content:center;justify-self:center;max-width:100%;margin:0;padding:5px 0;font-size:12px}
+ .contact-stage>.social-links{grid-row:3;padding-top:16px;gap:12px;justify-content:center;align-items:center}.contact-stage>.social-links a{width:49px;height:49px;border-radius:15px}
+ .contact-art{opacity:.48;inset:0!important}.footer.section-wrap{width:var(--shell);margin-inline:auto;padding-right:0}
+}
+@media(max-width:350px){.topbar .brand img{width:27px;height:27px}.topbar .brand span{font-size:10px}.top-actions{gap:3px}.language-switch{min-width:29px;padding-inline:5px;font-size:10px}.hero-text .hero-actions a{font-size:9.5px;padding-inline:8px}.hero-text .hero-job{font-size:12px}.hero-text .hero-summary{font-size:10px}.principle-strip>.discipline{grid-template-columns:65px minmax(0,1fr);gap:12px;padding:11px!important}.discipline .diagram-wrap{width:65px}.discipline-text small{font-size:12px}.build-shell{gap:6px}.stage-copy p{font-size:10px}.stage-rail{grid-template-rows:repeat(5,28px)}.stage-rail button{min-height:28px;height:28px}.build-rail{padding-block:7px!important}.contact-stage{padding-inline:13px}}
+@media(max-width:600px) and (max-height:680px){.hero-stage{min-height:600px}.build-sticky{min-height:640px}.build-grid{grid-template-rows:minmax(150px,1fr) auto}.build-grid>.build-visual{min-height:150px}.stage-rail{grid-template-rows:repeat(5,26px)}.stage-rail button{min-height:26px;height:26px}.stage-copy p{font-size:10px}.build-footer{font-size:8.5px}}
+@media(prefers-reduced-motion:reduce){.language-switch{transition:none}.hero-track,.build-track{height:auto;min-height:0}.hero-stage,.build-sticky{position:relative}.build-sticky{height:auto;min-height:0}.build-shell{height:auto}.build-grid>.build-visual{min-height:clamp(270px,46svh,520px)}.build-grid{grid-template-rows:auto auto}.stage-rail{grid-template-rows:repeat(5,minmax(30px,auto))}}
+/* Keep the copy higher and its overlap close to one fifth of the portrait. */
+@media(max-width:600px){.hero-text,html[lang=en] .hero-text{margin-top:calc(-1 * clamp(94px,14svh,125px));margin-bottom:18px}}
+/* The legacy grid placed SMALL in a second implicit column. Both lines belong to one text column. */
+.principle-strip .discipline-text{grid-template-columns:minmax(0,1fr);justify-items:stretch}
+.principle-strip .discipline-text>span,.principle-strip .discipline-text>small{grid-column:1;justify-self:stretch;width:100%;text-align:start}
+.principle-strip .discipline-text>span{grid-row:1}.principle-strip .discipline-text>small{grid-row:2}

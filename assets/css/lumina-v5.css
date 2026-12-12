@@ -1,0 +1,130 @@
+/* Lumina V5: faceted liquid glass, an outlined name, and a distinct mobile scroll grammar. */
+:root{
+ --optic-glass:rgba(33,43,61,.46);
+ --optic-shadow:0 12px 40px rgba(5,13,28,.24),0 2px 6px rgba(0,0,0,.12);
+ --optic-rim:rgba(178,188,204,.64);
+ --optic-specular:rgba(248,250,254,.16);
+ --optic-lower:rgba(12,19,32,.22);
+ --optic-light:rgba(209,216,229,.10);
+ --optic-field:radial-gradient(ellipse at 9% 0%,rgba(190,198,211,.14),transparent 44%),radial-gradient(ellipse at 96% 105%,rgba(43,75,136,.18),transparent 60%);
+ --optic-tint:linear-gradient(132deg,rgba(235,241,253,.12),rgba(178,187,205,.045) 31%,rgba(10,19,37,.14) 68%,rgba(159,171,190,.075));
+}
+:root[data-theme=light]{
+ --optic-glass:rgba(243,245,249,.50);
+ --optic-shadow:0 13px 36px rgba(46,60,85,.12),0 2px 7px rgba(54,66,85,.07);
+ --optic-rim:rgba(98,114,140,.53);
+ --optic-specular:rgba(255,255,255,.94);
+ --optic-lower:rgba(123,133,149,.12);
+ --optic-light:rgba(255,255,255,.35);
+ --optic-field:radial-gradient(ellipse at 0% 0%,rgba(255,255,255,.81),transparent 57%),radial-gradient(ellipse at 100% 110%,rgba(72,98,148,.18),transparent 68%);
+ --optic-tint:linear-gradient(134deg,rgba(255,255,255,.59),rgba(255,255,255,.17) 32%,rgba(158,169,191,.11) 72%,rgba(178,188,204,.14));
+}
+/* Continuous architectural light under the transparent surfaces. */
+.about,.collaboration,.work-section{background-image:radial-gradient(ellipse at 92% 40%,color-mix(in srgb,var(--emerald) 16%,transparent),transparent 60%)}
+:root[data-theme=light] .about,:root[data-theme=light] .collaboration,:root[data-theme=light] .work-section{background-image:radial-gradient(ellipse at 92% 40%,#7f8fad18,transparent 65%)}
+/* Two physical edge highlights, a soft lower rim, translucency and refraction. No opaque card fill. */
+.topbar .top-inner,.topbar.scrolled .top-inner,.side-nav,.side-nav:not(.nav-open),
+.principle-strip>.discipline,.build-rail,.brief-panel,.contact-stage,.folio-leaf{
+ background:var(--optic-field),var(--optic-tint),var(--optic-glass);
+ border:1px solid var(--optic-rim);
+ -webkit-backdrop-filter:blur(24px) saturate(152%);
+ backdrop-filter:blur(24px) saturate(152%);
+ box-shadow:inset 0 1px 0 var(--optic-specular),inset 1px 0 0 var(--optic-light),inset 0 -2px 0 var(--optic-lower),var(--optic-shadow);
+}
+:root[data-theme=light] .topbar .top-inner,:root[data-theme=light] .side-nav,:root[data-theme=light] .build-rail,:root[data-theme=light] .principle-strip>.discipline,:root[data-theme=light] .brief-panel,:root[data-theme=light] .contact-stage,:root[data-theme=light] .folio-leaf{
+ background:var(--optic-field),var(--optic-tint),var(--optic-glass);
+ border-color:var(--optic-rim);
+ box-shadow:inset 0 1px 0 var(--optic-specular),inset 1px 0 0 var(--optic-light),inset 0 -2px 0 var(--optic-lower),var(--optic-shadow);
+}
+.topbar .top-inner,.topbar.scrolled .top-inner{border-radius:24px;backdrop-filter:blur(28px) saturate(165%);-webkit-backdrop-filter:blur(28px) saturate(165%)}
+.side-nav,.side-nav:not(.nav-open){border-radius:20px}
+.topbar .top-inner::after{z-index:-1;background:linear-gradient(120deg,#fff1,transparent 35%,transparent 72%,#aebace16);border:1px solid #ffffff0f}
+.principle-strip>.discipline,.brief-panel,.contact-stage,.build-rail{border-radius:28px 17px 28px 17px}
+.principle-strip>.discipline:hover,.brief-panel:focus-within{border-color:var(--gold);box-shadow:inset 0 1px 0 var(--optic-specular),inset 0 -2px 0 var(--optic-lower),0 14px 40px color-mix(in srgb,var(--emerald) 24%,transparent)}
+.folio-leaf.selected{background:radial-gradient(ellipse at 12% 2%,#ccd4e323,transparent 52%),linear-gradient(140deg,#2f4b7f9e,#172e599c 65%,#102040ac),var(--optic-glass);border-color:#bfc3c8bf}
+:root[data-theme=light] .folio-leaf.selected{background:radial-gradient(ellipse at 12% 2%,#ffffff95,transparent 52%),linear-gradient(140deg,#e3e7efc9,#c7cedca6 65%,#d3d8e2c9),var(--optic-glass);border-color:#76849a;color:var(--ink)}
+.contact-stage{--gold:var(--gold-light,#e1e2e4);color:var(--ink);background-color:rgba(21,40,76,.34)}
+/* The contact card sets local colors in the older styles; explicitly restore theme contrast. */
+:root[data-theme=light] .contact-stage{--gold:#5c6169;--gold-strong:#41464e;--muted:#48556d;--line:#8892a238;color:#243653}
+:root:not([data-theme=light]) .contact-stage{--gold:#d5d7da;--gold-strong:#f1f2f3;--muted:#c6c7cb;--line:#d5d7da35;color:#eef2f8}
+.hero-actions .text-action,.top-actions .icon-button,.top-contact,.language-switch,.orbit-controls,.social-links a,.service,.brief-panel textarea,.contact-tools .text-action{
+ background:linear-gradient(125deg,var(--optic-light),transparent 64%),var(--optic-glass);
+ border-color:var(--optic-rim);
+ box-shadow:inset 0 1px 0 var(--optic-specular),inset 0 -1px 0 var(--optic-lower);
+ -webkit-backdrop-filter:blur(16px) saturate(140%);backdrop-filter:blur(16px) saturate(140%);
+}
+.hero-actions .text-action,.solid-action{border-radius:19px}
+.solid-action{background:linear-gradient(140deg,#f7f7f8,#c5cedd 32%,#95a2b7 69%,#b6c0d1);border:1px solid #d6dde8;box-shadow:inset 0 1px 0 #fff8,0 5px 16px #606f862d}
+/* A real typographic mark: fixed outlines, not a distributed font or a fake spacing trick. */
+.hero-text h1,html[lang=en] .hero-text h1{width:min(100%,440px);max-width:100%;margin-block:12px 8px;display:block;font:inherit;line-height:1;letter-spacing:0;color:var(--ink);overflow:visible}
+.hero-text h1 .name-mask,html[lang=en] .hero-text h1 .name-mask{display:block;width:100%;padding:4px 0 6px;overflow:hidden}
+.name-mask b{display:block;width:100%;position:relative}
+.name-art{width:100%;height:auto;display:block;overflow:visible;filter:drop-shadow(0 1px 0 #b9bcc218)}
+html[lang=fa] .name-en,html[lang=en] .name-fa{display:none}
+.name-readable{position:absolute!important;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap;pointer-events:none}
+.hero-text .hero-role{letter-spacing:0;font-weight:450}
+.hero-text .hero-job{font-weight:550;line-height:1.75}
+.hero-text .hero-summary{line-height:1.8;font-weight:400}
+.name-rule{margin-top:7px}
+.mobile-nav-meter,.mobile-portrait-bridge{display:none}
+@media(max-width:600px){
+ /* One permanent rail becomes the masthead after scrolling. It never pushes the content. */
+ .topbar{transition:transform .48s cubic-bezier(.22,.75,.22,1),opacity .32s ease,visibility 0s;will-change:transform;z-index:60}
+ .topbar .top-inner,.topbar.scrolled .top-inner{border-radius:19px}
+ .nav-docked .topbar{transform:translateY(-125%);opacity:0;visibility:hidden;pointer-events:none;transition:transform .48s cubic-bezier(.22,.75,.22,1),opacity .3s ease,visibility 0s .48s}
+ .side-nav,.side-nav:not(.nav-open){top:64px!important;display:grid;grid-template-columns:1fr;grid-template-rows:auto 3px;gap:4px;padding:4px 4px 5px;border-radius:17px;transition:top .48s cubic-bezier(.22,.75,.22,1),box-shadow .3s;backdrop-filter:blur(28px) saturate(165%);-webkit-backdrop-filter:blur(28px) saturate(165%)}
+ .nav-docked .side-nav,.nav-docked .side-nav:not(.nav-open){top:8px!important;box-shadow:inset 0 1px 0 var(--optic-specular),0 8px 26px #09112040}
+ .side-nav #chapter-menu{grid-column:1;grid-row:1}
+ .side-nav #chapter-menu a{min-height:37px;border-radius:12px}
+ .mobile-nav-meter{display:block;grid-column:1;grid-row:2;margin:0 7px;position:relative;height:3px;border-radius:8px;background:color-mix(in srgb,var(--gold) 17%,transparent);overflow:hidden}
+ .mobile-nav-meter i{position:absolute;inset:0;display:block;transform:scaleX(var(--reading-progress,0));transform-origin:left center;border-radius:8px;background:linear-gradient(90deg,#71819a,#cad3e1 85%,#f1f3f7);box-shadow:0 0 6px #b3c0d4c0}
+ html[dir=rtl] .mobile-nav-meter i{transform-origin:right center;background:linear-gradient(270deg,#71819a,#cad3e1 85%,#f1f3f7)}
+ :root[data-theme=light] .mobile-nav-meter i{background:linear-gradient(90deg,#6c7d99,#526480)}
+ html{scroll-padding-top:72px}
+ /* The source portrait stays in document flow. No pinned photograph sweeps across the title. */
+ .hero-track{height:auto;min-height:0}
+ .hero-stage{position:relative;min-height:620px;height:100svh;max-height:960px;padding:122px 0 10px;overflow:hidden}
+ .hero-shell{grid-template-rows:minmax(0,1fr) auto 34px;max-height:none;gap:0;align-items:end}
+ .hero-image{margin:0 5px!important;min-height:0}
+ .portrait-reveal{border-radius:26px 26px 20px 20px;border-color:#d5d7da85}
+ .portrait-outline{border-radius:28px 28px 22px 22px}
+ .portrait-reveal img{object-position:center 13%;transform:translateY(var(--mobile-photo-shift,0px)) scale(1.032);transform-origin:center 25%}
+ .hero-text,html[lang=en] .hero-text{position:relative;z-index:4;margin:-82px 0 13px!important;max-width:100%;width:100%;padding:15px 15px 14px;min-height:0;border-radius:25px;background:linear-gradient(152deg,#dae1ec0a,transparent 40%),color-mix(in srgb,var(--bg) 84%,transparent);border:1px solid var(--optic-rim);box-shadow:inset 0 1px 0 var(--optic-specular),0 14px 30px #07102126;-webkit-backdrop-filter:blur(19px) saturate(136%);backdrop-filter:blur(19px) saturate(136%)}
+ .hero-text::before,html[lang=en] .hero-text::before{display:none}
+ :root[data-theme=light] .hero-text,:root[data-theme=light][lang=en] .hero-text{background:linear-gradient(130deg,#ffffffca,#f1f4f9bd 63%,#d6dae2ac);box-shadow:inset 0 1px 0 #fff,0 12px 25px #4f5d7620}
+ .hero-text h1,html[lang=en] .hero-text h1{width:min(100%,360px);margin:8px 0 4px}
+ .hero-text h1 .name-mask,html[lang=en] .hero-text h1 .name-mask{padding:1px 0 4px}
+ .hero-text .hero-role{font-size:11px;line-height:1.5;margin:0}
+ .hero-text .hero-job,html[lang=en] .hero-text .hero-job{font-size:clamp(12.5px,3.8vw,15px);line-height:1.6;margin-top:8px}
+ .hero-text .hero-summary,html[lang=en] .hero-text .hero-summary{font-size:11.5px;line-height:1.7;margin-top:6px}
+ .hero-text .hero-actions{margin-top:13px;gap:8px}.hero-text .hero-actions a{min-height:43px;padding:8px 11px;font-size:10.5px}
+ .hero-bottom{grid-row:3;min-height:34px}
+ .hero-construction{opacity:.44;filter:none}
+ .scene-atmosphere{display:none}
+ .portrait-flight,.portrait-flight.active{display:none!important}
+ .flight-running .portrait-reveal,.flight-running .photo-window img,.flight-awaiting .photo-window img{visibility:visible!important}
+ .photo-window{border-radius:25px;background:var(--surface-2);perspective:900px}
+ .mobile-portrait-bridge{position:absolute;inset:0;z-index:2;display:none;pointer-events:none;overflow:hidden;perspective:1000px;background:transparent;border-radius:inherit}
+ .mobile-portrait-bridge.active{display:block}
+ .mobile-portrait-plane{position:absolute;inset:0;transform-style:preserve-3d;will-change:transform,opacity;transform-origin:right center}html[dir=ltr] .mobile-portrait-plane{transform-origin:left center}
+ .mobile-portrait-plane img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:inherit}
+ .mobile-portrait-plane .mobile-portrait-front{object-position:center 17%;transform:rotateY(0deg)!important}
+ .mobile-portrait-plane .mobile-portrait-back{display:none!important}
+ .mobile-portrait-bridge::after{content:"";position:absolute;inset:0;background:linear-gradient(113deg,transparent 22%,#fff3 49%,transparent 74%);opacity:var(--bridge-sheen,0);pointer-events:none}
+ .about-heading{opacity:1!important;transform:none!important;clip-path:none!important}
+ .about-heading h2{color:var(--ink);font-weight:650}
+ .editorial-copy .statement{transform:none!important}
+ /* A model on the same architectural canvas, not a colored rectangle inside the section. */
+ .build-sticky{padding-top:70px;min-height:590px}
+ .build-grid>.build-visual,:root[data-theme=light] .build-grid>.build-visual{background:transparent!important;border:0!important;box-shadow:none!important;border-radius:0;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;overflow:visible}
+ .build-visual .model-grid,.build-visual .model-light,.build-visual .model-cross{display:none!important}
+ .build-visual::before,.build-visual::after{display:none!important}
+ .build-visual canvas{border:0;background:transparent}
+ .build-grid{gap:4px}
+ .build-grid>.build-rail,html[lang=en] .build-grid>.build-rail{border-radius:22px;padding:11px 11px!important}
+ .principle-strip>.discipline{border-radius:23px!important}
+ .contact-stage{border-radius:28px}
+}
+@media(max-width:350px){.hero-stage{min-height:610px}.hero-text,html[lang=en] .hero-text{padding:12px 11px;margin-top:-72px!important}.hero-text .hero-summary,html[lang=en] .hero-text .hero-summary{font-size:10.5px}.hero-text .hero-actions a{font-size:9.5px;padding-inline:8px}.side-nav #chapter-menu a{min-height:34px}.build-grid>.build-rail,html[lang=en] .build-grid>.build-rail{padding:8px!important}}
+@media(max-width:600px) and (max-height:670px){.hero-stage{height:670px;min-height:670px}.build-sticky{min-height:620px}}
+@media(prefers-reduced-motion:reduce){.topbar,.side-nav,.nav-docked .topbar{transition:none!important}.mobile-portrait-bridge,.mobile-portrait-bridge.active{display:none!important}.portrait-reveal img{transform:none!important}.hero-text,.hero-text h1 b{transform:none!important}.build-sticky{min-height:0;height:auto}.mobile-nav-meter i{transition:none}}
